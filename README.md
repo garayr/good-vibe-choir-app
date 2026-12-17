@@ -1,56 +1,65 @@
-# Welcome to your Expo app 👋
+# The Good Vibe Choir members' app (prototype)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A phone app for choir members, built with Expo (React Native), so one codebase runs on iPhone and Android.
 
-## Get started
+Members pick their location, then a song, and see that song's sheet music and practice tracks. Every location has a button for its WhatsApp group.
 
-1. Install dependencies
+## Try it on your phone
 
+1. Install Node.js (version 20 or later) on your computer.
+2. Install the free **Expo Go** app on your phone (App Store or Google Play).
+3. In this folder, run:
    ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
+   npm ci
    npx expo start
    ```
+4. Scan the QR code shown in the terminal. Use the Camera app on iPhone, or Expo Go on Android. Your phone and computer must be on the same Wi-Fi.
 
-In the output, you'll find options to open the app in a
+If your phone can't connect, run `npx expo start --tunnel` instead.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+You can also run `npx expo start --web` to open it in a browser.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Members-only sign-in
 
-## Get a fresh project
+The app opens on a sign-in screen. Members get a 6-digit code by email, and only emails on your member list work. Songs, sheet music and recordings are kept online in a private store that only signed-in members can reach.
 
-When you're ready, run:
+Until the online part is set up, the app runs in **demo mode**: any email works with the code `123456`, and placeholder songs show. **See [SETUP.md](SETUP.md) for the step-by-step setup.**
 
-```bash
-npm run reset-project
+## What is placeholder content
+
+| What | Where to change it |
+| --- | --- |
+| WhatsApp group links (one per location) | `src/data/locations.ts` → `whatsappUrl` |
+| Songs, sheet music, practice tracks and which choirs learn them | Online in Supabase (see SETUP.md). Demo songs: `src/data/demo-songs.ts` |
+| Member list | Online in Supabase (see SETUP.md) |
+| Brand colours (taken from the choir logo) | `src/theme/index.ts` |
+| App icon and splash screen | `assets/images/` and `app.json` |
+
+While a WhatsApp link is still the placeholder, the button shows a "link coming soon" note instead of opening WhatsApp. If a song has no PDF or recordings yet, the song screen says so.
+
+Locations, venues, rehearsal times and leaders come from the public pages of thegoodvibechoir.com (December 2026).
+
+## Next steps for a real release
+
+- Follow SETUP.md to connect the member list and upload the real music.
+- Build and publish with EAS: `npx eas-cli@latest build` and `npx eas-cli@latest submit`. This needs an Apple Developer account ($99/year) and a Google Play account ($25 once).
+
+## Share a preview that works anytime (Expo Go)
+
+This publishes the app to your Expo account, so people can open it in Expo Go without your computer running. It's free.
+
+One-time setup, in the app folder:
+
+```
+npx eas-cli@latest login
+npx eas-cli@latest init
+npx eas-cli@latest update:configure
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then, each time you want to share the latest version:
 
-### Other setup steps
+```
+npm run share
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+At the end it prints an **EAS Dashboard** link. Open it, click **Preview**, and you'll see a QR code. Anyone with Expo Go can scan it.
